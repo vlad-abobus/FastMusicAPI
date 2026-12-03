@@ -2,11 +2,13 @@
 
 [![PyPI](https://img.shields.io/pypi/v/fastmusic.svg)](https://pypi.org/project/fastmusic/)
 [![Python](https://img.shields.io/pypi/pyversions/fastmusic.svg)](https://pypi.org/project/fastmusic/)
+[![CI](https://github.com/vlad-abobus/FastMusicAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/vlad-abobus/FastMusicAPI/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-22d3ee)](https://vlad-abobus.github.io/FastMusicAPI/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Typed](https://img.shields.io/badge/typing-py.typed-blue.svg)](src/fastmusic/py.typed)
 [![GitHub](https://img.shields.io/badge/GitHub-FastMusicAPI-181717?logo=github)](https://github.com/vlad-abobus/FastMusicAPI)
 
-**Документация:** [Русский](#russian) · [English](#english) · [HTML-версия](docs/index.html)
+**Документация:** [Русский](#russian) · [English](#english) · [HTML-версия](https://vlad-abobus.github.io/FastMusicAPI/)
 
 ---
 
@@ -335,21 +337,37 @@ ruff format --check .
 mypy
 ```
 
-Сборка и публикация на PyPI:
+Сборка и публикация:
 
 ```bash
 python -m build
 twine check dist/*
+```
+
+Публикация на PyPI автоматизирована в
+[`release.yml`](.github/workflows/release.yml) через Trusted Publishing:
+workflow запускается при публикации GitHub Release и использует окружение
+`pypi`. Для ручной загрузки:
+
+```bash
 twine upload dist/*
 ```
 
-Перед публикацией обновите версию в `pyproject.toml` и
-`src/fastmusic/__init__.py`.
+Перед релизом обновите версию в `pyproject.toml` и
+`src/fastmusic/__init__.py`, затем создайте тег:
 
-HTML-документация находится в [`docs/index.html`](docs/index.html). Её можно
-открыть напрямую в браузере или опубликовать через GitHub Pages
-(Settings → Pages → `/docs`). Страница двуязычная: переключатель RU/EN
-находится в шапке.
+```bash
+git tag -a vX.Y.Z -m "fastmusic X.Y.Z"
+git push origin vX.Y.Z
+```
+
+Участие в разработке описано в [CONTRIBUTING.md](CONTRIBUTING.md), политика
+безопасности — в [SECURITY.md](SECURITY.md), история изменений — в
+[CHANGELOG.md](CHANGELOG.md).
+
+HTML-документация находится в [`docs/index.html`](docs/index.html), живая
+версия — [vlad-abobus.github.io/FastMusicAPI](https://vlad-abobus.github.io/FastMusicAPI/).
+Страница двуязычная: переключатель RU/EN находится в шапке.
 
 <a id="ru-legal"></a>
 
@@ -697,21 +715,37 @@ ruff format --check .
 mypy
 ```
 
-Build and publish to PyPI:
+Build and publish:
 
 ```bash
 python -m build
 twine check dist/*
+```
+
+Publishing to PyPI is automated in
+[`release.yml`](.github/workflows/release.yml) through Trusted Publishing: the
+workflow runs when a GitHub Release is published and uses the `pypi`
+environment. For a manual upload:
+
+```bash
 twine upload dist/*
 ```
 
-Update the version in `pyproject.toml` and `src/fastmusic/__init__.py` before
-publishing.
+Before a release, update the version in `pyproject.toml` and
+`src/fastmusic/__init__.py`, then create a tag:
 
-The HTML documentation lives in [`docs/index.html`](docs/index.html). Open it
-directly in a browser or publish it with GitHub Pages
-(Settings → Pages → `/docs`). The page is bilingual with an RU/EN switch in the
-header.
+```bash
+git tag -a vX.Y.Z -m "fastmusic X.Y.Z"
+git push origin vX.Y.Z
+```
+
+Contributing is described in [CONTRIBUTING.md](CONTRIBUTING.md), the security
+policy lives in [SECURITY.md](SECURITY.md), and changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
+
+The HTML documentation lives in [`docs/index.html`](docs/index.html); the live
+site is [vlad-abobus.github.io/FastMusicAPI](https://vlad-abobus.github.io/FastMusicAPI/).
+The page is bilingual with an RU/EN switch in the header.
 
 <a id="en-legal"></a>
 

@@ -57,10 +57,11 @@ dev = [
 fastmusic = "fastmusic.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/vlad-abobus/FastMusicAPI"
+Homepage = "https://vlad-abobus.github.io/FastMusicAPI/"
 Repository = "https://github.com/vlad-abobus/FastMusicAPI"
-Documentation = "https://github.com/vlad-abobus/FastMusicAPI/tree/main/docs"
+Documentation = "https://vlad-abobus.github.io/FastMusicAPI/"
 Issues = "https://github.com/vlad-abobus/FastMusicAPI/issues"
+Changelog = "https://github.com/vlad-abobus/FastMusicAPI/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fastmusic"]
@@ -72,6 +73,8 @@ include = [
   "docs",
   "README.md",
   "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
   "LICENSE",
   "pyproject.toml",
 ]

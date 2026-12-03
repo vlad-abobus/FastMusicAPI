@@ -38,6 +38,30 @@ jobs:
       - name: Type check
         run: python -m mypy
       - name: Tests
+        run: >-
+          python -m pytest -q
+          --cov=fastmusic
+          --cov-report=term-missing
+          --cov-fail-under=70
+
+  test-other-os:
+    name: Test (${{ matrix.os }}, Python 3.12)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Tests
         run: python -m pytest -q
 
   build:
