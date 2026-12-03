@@ -10,7 +10,8 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "FastMusic contributors" }]
+authors = [{ name = "vlad-abobus" }]
+maintainers = [{ name = "vlad-abobus" }]
 keywords = [
   "deezer",
   "music",
@@ -56,10 +57,10 @@ dev = [
 fastmusic = "fastmusic.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/fastmusic/fastmusic"
-Repository = "https://github.com/fastmusic/fastmusic"
-Documentation = "https://github.com/fastmusic/fastmusic/tree/main/docs"
-Issues = "https://github.com/fastmusic/fastmusic/issues"
+Homepage = "https://github.com/vlad-abobus/FastMusicAPI"
+Repository = "https://github.com/vlad-abobus/FastMusicAPI"
+Documentation = "https://github.com/vlad-abobus/FastMusicAPI/tree/main/docs"
+Issues = "https://github.com/vlad-abobus/FastMusicAPI/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fastmusic"]
@@ -70,6 +71,7 @@ include = [
   "tests",
   "docs",
   "README.md",
+  "CHANGELOG.md",
   "LICENSE",
   "pyproject.toml",
 ]

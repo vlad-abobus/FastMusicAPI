@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/fastmusic.svg)](https://pypi.org/project/fastmusic/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Typed](https://img.shields.io/badge/typing-py.typed-blue.svg)](src/fastmusic/py.typed)
+[![GitHub](https://img.shields.io/badge/GitHub-FastMusicAPI-181717?logo=github)](https://github.com/vlad-abobus/FastMusicAPI)
 
 **Документация:** [Русский](#russian) · [English](#english) · [HTML-версия](docs/index.html)
 
@@ -73,7 +74,7 @@ pip install fastmusic
 Для разработки:
 
 ```bash
-git clone https://github.com/fastmusic/fastmusic.git
+git clone https://github.com/vlad-abobus/FastMusicAPI.git
 cd fastmusic
 python -m venv .venv
 .venv\Scripts\activate        # Windows
@@ -366,6 +367,8 @@ HTML-документация находится в [`docs/index.html`](docs/ind
 
 MIT. См. [LICENSE](LICENSE).
 
+Автор — [vlad-abobus](https://github.com/vlad-abobus).
+
 ---
 
 <a id="english"></a>
@@ -432,7 +435,7 @@ pip install fastmusic
 For development:
 
 ```bash
-git clone https://github.com/fastmusic/fastmusic.git
+git clone https://github.com/vlad-abobus/FastMusicAPI.git
 cd fastmusic
 python -m venv .venv
 .venv\Scripts\activate        # Windows
@@ -724,3 +727,5 @@ country. The authors are not responsible for misuse.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Author — [vlad-abobus](https://github.com/vlad-abobus).
