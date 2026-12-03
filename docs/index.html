@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fastmusic — документация</title>
+<meta name="description" content="fastmusic — типизированная Python-библиотека: поиск Deezer, 30-секундные превью, полные MP3 с YouTube, ID3-теги и обложки.">
+<meta name="theme-color" content="#06070c">
+<meta property="og:title" content="fastmusic — documentation">
+<meta property="og:description" content="Typed Python library: Deezer search, 30-second previews, full MP3s from YouTube, ID3 tags and cover art.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<style>
+/* ============================================================
+   fastmusic docs — design system
+   ============================================================ */
+:root{
+  --bg:#06070c;
+  --bg-2:#0a0c14;
+  --panel:rgba(255,255,255,.035);
+  --panel-2:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.09);
+  --border-2:rgba(255,255,255,.17);
+  --text:#eef1f8;
+  --muted:#a3aabd;
+  --dim:#737b90;
+  --violet:#8b5cf6;
+  --violet-2:#a78bfa;
+  --cyan:#22d3ee;
+  --pink:#f472b6;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --grad:linear-gradient(120deg,#a78bfa 0%,#22d3ee 52%,#f472b6 100%);
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;
+  --radius:20px;
+  --header-h:68px;
+  --shadow:0 30px 80px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+::selection{background:rgba(139,92,246,.42);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+h1,h2,h3,h4,p{margin-top:0}
+.container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.skip-link{
+  position:fixed;top:-70px;left:20px;z-index:200;padding:10px 16px;border-radius:10px;
+  background:var(--cyan);color:#04121a;font-weight:800;transition:top .2s;
+}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+html[data-lang="ru"] .lang-en,
+html[data-lang="en"] .lang-ru{display:none!important}
+
+/* ---------- background ---------- */
+.bg-aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:drift 20s ease-in-out infinite alternate}
+.orb-1{width:620px;height:620px;background:#5b21b6;top:-220px;left:-160px}
+.orb-2{width:520px;height:520px;background:#0e7490;top:18%;right:-220px;animation-delay:-7s}
+.orb-3{width:460px;height:460px;background:#9d174d;bottom:-220px;left:28%;opacity:.3;animation-delay:-13s}
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 15%,transparent 78%);
+  mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 15%,transparent 78%);
+}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(60px,40px,0) scale(1.12)}
+}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,7,12,.72);border-bottom:1px solid var(--border);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.header-inner{display:flex;align-items:center;gap:22px;height:var(--header-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.brand-mark{
+  width:35px;height:35px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.14));
+  border:1px solid rgba(167,139,250,.28);box-shadow:0 0 26px rgba(139,92,246,.28);
+}
+.brand-mark svg{width:21px;height:21px}
+.brand-dot{color:var(--cyan)}
+.nav{display:flex;gap:2px;margin-left:6px}
+.nav a{
+  padding:8px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);
+  transition:color .2s,background .2s;
+}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.055)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;padding:3px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.lang-switch button{
+  border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;
+  letter-spacing:.04em;color:var(--dim);transition:background .2s,color .2s;
+}
+.lang-switch button:hover{color:var(--text)}
+.lang-switch button.active{background:var(--panel-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 19px;border-radius:12px;border:1px solid transparent;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;
+  transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#04121a;box-shadow:0 12px 34px rgba(34,211,238,.18)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(34,211,238,.26)}
+.btn-ghost{border-color:var(--border);background:rgba(255,255,255,.04);color:var(--text)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--border-2);background:rgba(255,255,255,.07)}
+.btn-pypi{padding:8px 13px;border:1px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:700;color:var(--muted);transition:color .2s,border-color .2s}
+.btn-pypi:hover{color:var(--text);border-color:var(--border-2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:92px 0 74px}
+.hero-inner{display:grid;grid-template-columns:1.06fr .94fr;gap:66px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(255,255,255,.035);
+  font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}
+  70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}
+}
+.hero h1{
+  margin:24px 0 20px;font-size:clamp(42px,5.7vw,68px);line-height:1.02;
+  letter-spacing:-.05em;font-weight:800;
+}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:560px;margin:0;color:var(--muted);font-size:17.5px;line-height:1.72}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 24px}
+.install-box{
+  display:flex;align-items:center;gap:12px;max-width:410px;
+  padding:6px 6px 6px 16px;border-radius:14px;border:1px solid var(--border);
+  background:#090b12;font-family:var(--mono);font-size:13px;color:#cbd5e1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.install-box .prompt{color:var(--green);font-weight:700}
+.install-box code{flex:1;white-space:nowrap;overflow:auto;scrollbar-width:none;background:none;border:0;padding:0;color:inherit;font-size:inherit;font-family:inherit}
+.install-box code::-webkit-scrollbar{display:none}
+.copy-btn{
+  flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);
+  border-radius:9px;background:rgba(255,255,255,.05);color:var(--muted);transition:color .2s,background .2s,border-color .2s;
+}
+.copy-btn:hover{color:var(--text);background:rgba(255,255,255,.09);border-color:var(--border-2)}
+.copy-btn.copied{color:var(--green);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.1)}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:32px}
+.stat strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em}
+.stat span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- player card ---------- */
+.hero-visual{position:relative;display:flex;justify-content:center;perspective:1200px}
+.player{
+  position:relative;width:min(392px,100%);padding:18px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid var(--border-2);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  transform:rotate(-1.6deg);transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.player:hover{transform:rotate(0deg) translateY(-5px)}
+.player-top{display:flex;align-items:center;gap:6px;margin-bottom:16px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.player-title{margin-left:8px;letter-spacing:.04em}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot-red{background:#f87171}.dot-amber{background:#fbbf24}.dot-green{background:#34d399}
+.art{
+  position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;
+  background:conic-gradient(from 210deg,#8b5cf6,#22d3ee,#f472b6,#8b5cf6);
+}
+.art::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.42),transparent 46%);
+  mix-blend-mode:overlay;
+}
+.art::after{
+  content:"";position:absolute;inset:19%;border-radius:50%;
+  background:radial-gradient(circle,#090b12 0 27%,#141827 28% 30%,#090b12 31% 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),inset 0 0 46px rgba(0,0,0,.85);
+}
+.art svg{position:relative;z-index:2;width:52px;height:52px;color:rgba(255,255,255,.92);filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.player-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 4px 8px}
+.track-name{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.track-artist{margin-top:3px;font-size:12px;color:var(--muted)}
+.badge-pill{
+  flex:none;padding:4px 9px;border-radius:7px;border:1px solid rgba(52,211,153,.26);
+  background:rgba(52,211,153,.11);color:var(--green);font-family:var(--mono);font-size:10px;font-weight:600;
+}
+.waveform{display:flex;align-items:flex-end;gap:3px;height:46px;margin:6px 4px 14px}
+.waveform span{
+  flex:1;height:var(--h,40%);border-radius:2px;
+  background:linear-gradient(180deg,#22d3ee,#8b5cf6);
+  transform-origin:bottom;animation:equalize 1.5s ease-in-out infinite;animation-delay:var(--d,0s);
+  opacity:.85;
+}
+@keyframes equalize{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.player-bottom{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 2px}
+.tag-chip{
+  padding:4px 7px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.04);
+  font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.04em;
+}
+.float-chip{
+  position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 13px;border-radius:12px;border:1px solid var(--border-2);
+  background:rgba(10,12,20,.92);box-shadow:0 18px 44px rgba(0,0,0,.45);
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  animation:float 5.5s ease-in-out infinite;
+}
+.float-chip svg{width:15px;height:15px;color:var(--cyan)}
+.chip-tags{top:7%;right:-5%}
+.chip-cover{bottom:17%;left:-7%;animation-delay:-2.7s}
+.chip-cover svg{color:var(--pink)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- features ---------- */
+.features{padding:18px 0 88px}
+.section-head{max-width:640px;margin-bottom:34px}
+.kicker{
+  display:inline-block;margin-bottom:12px;font-size:11px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
+}
+.section-head h2{margin:0 0 10px;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.04em;line-height:1.12}
+.section-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature-card{
+  position:relative;overflow:hidden;padding:24px;border-radius:18px;
+  border:1px solid var(--border);background:var(--panel);
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.feature-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(340px circle at 20% 0%,rgba(139,92,246,.14),transparent 62%);
+}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--border-2);background:rgba(255,255,255,.045)}
+.feature-card:hover::before{opacity:1}
+.icon-box{
+  display:grid;place-items:center;width:42px;height:42px;margin-bottom:17px;border-radius:12px;
+  border:1px solid rgba(167,139,250,.24);
+  background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.09));
+  color:#c4b5fd;
+}
+.icon-box svg{width:20px;height:20px}
+.feature-card h3{margin:0 0 7px;font-size:15.5px;letter-spacing:-.01em}
+.feature-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- docs layout ---------- */
+.docs{
+  position:relative;padding:56px 0 100px;border-top:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 18%);
+}
+.docs-grid{display:grid;grid-template-columns:228px minmax(0,1fr);gap:58px;align-items:start}
+.sidebar{
+  position:sticky;top:calc(var(--header-h) + 24px);align-self:start;
+  max-height:calc(100vh - var(--header-h) - 48px);overflow:auto;scrollbar-width:none;
+}
+.sidebar::-webkit-scrollbar{display:none}
+.sidebar-title{margin-bottom:14px;font-size:10.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.sidebar a{
+  display:block;margin-left:-12px;padding:7px 12px;border-left:2px solid transparent;
+  font-size:13px;font-weight:600;color:var(--muted);transition:color .2s,border-color .2s,background .2s;
+}
+.sidebar a:hover{color:var(--text)}
+.sidebar a.active{
+  color:var(--text);border-left-color:var(--cyan);
+  background:linear-gradient(90deg,rgba(34,211,238,.09),transparent 80%);
+}
+.docs-content{min-width:0;max-width:830px}
+.doc-section{margin-bottom:76px;scroll-margin-top:96px}
+.doc-head{display:flex;align-items:center;gap:13px;margin-bottom:8px}
+.doc-head h2{margin:0;font-size:clamp(24px,3vw,30px);letter-spacing:-.035em;line-height:1.2}
+.section-num{
+  flex:none;padding:4px 8px;border-radius:6px;border:1px solid rgba(34,211,238,.22);
+  background:rgba(34,211,238,.08);color:var(--cyan);font-family:var(--mono);font-size:11px;font-weight:600;
+}
+.doc-section h3{margin:30px 0 10px;font-size:17px;letter-spacing:-.015em}
+.doc-section p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.78}
+.doc-section ul,.doc-section ol{margin:14px 0;padding-left:21px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.doc-section li{margin:6px 0}
+.doc-section li::marker{color:var(--cyan)}
+.doc-section a{color:#8ee7f5;text-decoration:underline;text-decoration-color:rgba(34,211,238,.35);text-underline-offset:3px}
+.doc-section a:hover{text-decoration-color:var(--cyan)}
+:not(pre) > code{
+  padding:2px 6px;border-radius:5px;border:1px solid rgba(139,92,246,.2);
+  background:rgba(139,92,246,.13);color:#d8ccff;font-family:var(--mono);font-size:.87em;
+}
+
+/* ---------- code blocks ---------- */
+.code{
+  margin:18px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  background:#080a11;box-shadow:0 16px 44px rgba(0,0,0,.28);
+}
+.code-head{
+  display:flex;align-items:center;gap:8px;padding:9px 13px;
+  border-bottom:1px solid var(--border);background:rgba(255,255,255,.025);
+  font-family:var(--mono);font-size:10.5px;color:var(--dim);
+}
+.code-dots{display:inline-flex;gap:4px;margin-right:4px}
+.code-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}
+.code-dots i:nth-child(1){background:rgba(248,113,113,.55)}
+.code-dots i:nth-child(2){background:rgba(251,191,36,.55)}
+.code-dots i:nth-child(3){background:rgba(52,211,153,.55)}
+.code-name{color:#aeb6c8}
+.code-lang{margin-left:auto;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px}
+.code-head .copy-btn{width:27px;height:27px;border-radius:7px;margin-left:2px}
+.code pre{margin:0;padding:17px 20px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.78;color:#dbe3f4;tab-size:2}
+.code code{font-family:inherit;background:none;border:0;padding:0}
+.hljs{background:transparent!important;padding:0!important;color:#dbe3f4!important}
+.hljs-comment,.hljs-quote{color:#5d667c!important;font-style:italic}
+.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-doctag{color:#c4b5fd!important}
+.hljs-string,.hljs-attr,.hljs-template-tag{color:#86efac!important}
+.hljs-number,.hljs-symbol{color:#fbbf24!important}
+.hljs-title,.hljs-title.function_,.hljs-function .hljs-title{color:#67e8f9!important}
+.hljs-built_in,.hljs-type,.hljs-title.class_{color:#f9a8d4!important}
+.hljs-variable,.hljs-params,.hljs-property{color:#dbe3f4!important}
+.hljs-meta,.hljs-meta .hljs-keyword{color:#94a3b8!important}
+.hljs-section,.hljs-name{color:#a78bfa!important}
+.hljs-addition{color:#86efac!important;background:rgba(52,211,153,.08)!important}
+.hljs-deletion{color:#fca5a5!important;background:rgba(248,113,113,.08)!important}
+
+/* ---------- tables ---------- */
+.table-wrap{margin:20px 0;overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.015)}
+table{width:100%;min-width:540px;border-collapse:collapse;font-size:13.5px}
+th{
+  padding:11px 15px;text-align:left;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.035);color:var(--dim);
+  font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+}
+td{padding:11px 15px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);vertical-align:top;line-height:1.62}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+td code{white-space:nowrap}
+td:first-child{color:#cfd6e6}
+#ru-api table,#en-api table{table-layout:fixed}
+#ru-api table td:first-child,#en-api table td:first-child{width:60%}
+#ru-api table td:last-child,#en-api table td:last-child{width:40%}
+#ru-api table td code,#en-api table td code{white-space:normal;overflow-wrap:anywhere}
+
+/* ---------- callouts ---------- */
+.callout{
+  display:flex;gap:13px;margin:20px 0;padding:15px 17px;border-radius:13px;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+}
+.callout svg{flex:none;width:19px;height:19px;margin-top:1px}
+.callout p{margin:0;font-size:13.8px;line-height:1.68}
+.callout.info{border-color:rgba(34,211,238,.24);background:rgba(34,211,238,.055)}
+.callout.info svg{color:var(--cyan)}
+.callout.warn{border-color:rgba(251,191,36,.24);background:rgba(251,191,36,.055)}
+.callout.warn svg{color:var(--amber)}
+.callout.tip{border-color:rgba(52,211,153,.24);background:rgba(52,211,153,.05)}
+.callout.tip svg{color:var(--green)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:12px;margin:20px 0}
+.step{
+  display:grid;grid-template-columns:38px 1fr;gap:15px;padding:17px 18px;
+  border-radius:14px;border:1px solid var(--border);background:var(--panel);
+}
+.step-num{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#04121a;
+  font-family:var(--mono);font-size:13px;font-weight:700;
+}
+.step h4{margin:0 0 4px;font-size:14.5px;letter-spacing:-.01em}
+.step p{margin:0;font-size:13.5px;line-height:1.65}
+
+/* ---------- OS grid ---------- */
+.os-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}
+.os-card{padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:var(--panel)}
+.os-card h4{margin:0 0 7px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.os-card code{display:block;overflow:auto;white-space:nowrap;font-family:var(--mono);font-size:11px;color:#cbd5e1;scrollbar-width:none}
+.os-card code::-webkit-scrollbar{display:none}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--border);background:#05060a;padding:40px 0 28px}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.footer-brand p{max-width:320px;margin:10px 0 0;color:var(--dim);font-size:12.5px;line-height:1.65}
+.footer-links{display:flex;flex-wrap:wrap;gap:20px;padding-top:6px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);
+  color:var(--dim);font-size:11.5px;font-family:var(--mono);
+}
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:40;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:12px;border:1px solid var(--border-2);
+  background:rgba(10,12,20,.9);color:var(--muted);box-shadow:0 14px 34px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,color .2s;backdrop-filter:blur(12px);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{color:var(--text)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:58px}
+  .hero-visual{order:2}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .docs-grid{grid-template-columns:1fr;gap:0}
+  .sidebar{display:none}
+  .docs-content{max-width:none}
+  .chip-tags{right:2%}
+  .chip-cover{left:2%}
+}
+@media (max-width:760px){
+  .container{width:calc(100% - 32px)}
+  .header-inner{height:60px;gap:12px}
+  .nav{display:none}
+  .btn-pypi{display:none}
+  .hero{padding:58px 0 42px}
+  .hero h1{font-size:clamp(38px,11vw,52px)}
+  .lead{font-size:15.5px}
+  .stats{gap:22px;margin-top:26px}
+  .stat strong{font-size:18px}
+  .feature-grid{grid-template-columns:1fr}
+  .os-grid{grid-template-columns:1fr}
+  .float-chip{display:none}
+  .player{transform:none;width:100%}
+  .docs{padding:40px 0 70px}
+  .doc-section{margin-bottom:58px}
+  .code pre{padding:14px 15px;font-size:11.8px}
+  .doc-head h2{font-size:24px}
+  .to-top{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script>
+(function () {
+  try {
+    var hash = window.location.hash || '';
+    var stored = localStorage.getItem('fastmusic-lang');
+    var lang = hash.indexOf('#en-') === 0 ? 'en'
+      : hash.indexOf('#ru-') === 0 ? 'ru'
+      : (stored === 'ru' || stored === 'en' ? stored
+      : ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'));
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    if (lang === 'en') document.title = 'fastmusic — documentation';
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#docs">К содержанию / Skip to content</a>
+<div class="bg-aurora" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="fastmusic">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="brandGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4" stroke="url(#brandGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>fastmusic<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav lang-ru" aria-label="Основная навигация">
+      <a href="#ru-quickstart">Быстрый старт</a>
+      <a href="#ru-api">API</a>
+      <a href="#ru-cli">CLI</a>
+      <a href="#ru-dev">Разработка</a>
+    </nav>
+    <nav class="nav lang-en" aria-label="Main navigation">
+      <a href="#en-quickstart">Quick start</a>
+      <a href="#en-api">API</a>
+      <a href="#en-cli">CLI</a>
+      <a href="#en-dev">Development</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language / Язык">
+        <button type="button" data-set-lang="ru" class="active" aria-pressed="true">RU</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn-pypi" href="https://pypi.org/project/fastmusic/" target="_blank" rel="noopener">PyPI ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="lang-ru">Python 3.10+ · MIT · полная типизация</span>
+          <span class="lang-en">Python 3.10+ · MIT · fully typed</span>
+        </div>
+        <h1>
+          <span class="lang-ru">Музыка из Deezer<br>и YouTube — <span class="gradient-text">в один вызов</span></span>
+          <span class="lang-en">Music from Deezer<br>and YouTube — <span class="gradient-text">in one call</span></span>
+        </h1>
+        <p class="lead">
+          <span class="lang-ru">Поиск, чарты, 30-секундные превью и полные MP3 с чистыми ID3-тегами и обложками. Без GUI, без базы данных, без лишних зависимостей.</span>
+          <span class="lang-en">Search, charts, 30-second previews and full MP3s with clean ID3 tags and cover art. No GUI, no database, no unnecessary dependencies.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary lang-ru" href="#ru-quickstart">Быстрый старт →</a>
+          <a class="btn btn-primary lang-en" href="#en-quickstart">Get started →</a>
+          <a class="btn btn-ghost lang-ru" href="#ru-api">Смотреть API</a>
+          <a class="btn btn-ghost lang-en" href="#en-api">API reference</a>
+        </div>
+        <div class="install-box">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code>pip install fastmusic</code>
+          <button type="button" class="copy-btn" data-copy-text="pip install fastmusic" aria-label="Скопировать команду / Copy command">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+            </svg>
+          </button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>68</strong><span class="lang-ru">тестов</span><span class="lang-en">tests</span></div>
+          <div class="stat"><strong>11</strong><span class="lang-ru">модулей</span><span class="lang-en">modules</span></div>
+          <div class="stat"><strong>100%</strong><span class="lang-ru">типизация</span><span class="lang-en">typed</span></div>
+          <div class="stat"><strong>MIT</strong><span class="lang-ru">лицензия</span><span class="lang-en">license</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-chip chip-tags">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          ID3 tags
+        </div>
+        <div class="float-chip chip-cover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+          Cover XL
+        </div>
+        <div class="player">
+          <div class="player-top">
+            <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+            <span class="player-title">fastmusic · player</span>
+          </div>
+          <div class="art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <div class="player-info">
+            <div>
+              <div class="track-name">Get Lucky</div>
+              <div class="track-artist">Daft Punk · Random Access Memories</div>
+            </div>
+            <span class="badge-pill">MP3</span>
+          </div>
+          <div class="waveform" aria-hidden="true"></div>
+          <div class="player-bottom">
+            <span class="tag-chip">TIT2</span>
+            <span class="tag-chip">TPE1</span>
+            <span class="tag-chip">TALB</span>
+            <span class="tag-chip">APIC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker lang-ru">Возможности</span>
+        <span class="kicker lang-en">Features</span>
+        <h2>
+          <span class="lang-ru">Всё, что нужно. Ничего лишнего.</span>
+          <span class="lang-en">Everything you need. Nothing extra.</span>
+        </h2>
+        <p>
+          <span class="lang-ru">Одна библиотека закрывает путь от поиска трека до готового MP3 с обложкой.</span>
+          <span class="lang-en">One library covers the path from track search to a finished MP3 with cover art.</span>
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          </div>
+          <h3><span class="lang-ru">Поиск в Deezer</span><span class="lang-en">Deezer search</span></h3>
+          <p>
+            <span class="lang-ru">Треки, альбомы и исполнители через официальный API. Запросы аккуратно троттлятся.</span>
+            <span class="lang-en">Tracks, albums and artists through the official API. Requests are neatly throttled.</span>
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg>
+          </div>
+          <h3><span class="lang-ru">Чарты и топы</span><span class="lang-en">Charts and tops</span></h3>
+          <p>
+            <span class="lang-ru">Чарт Deezer, лучшие треки исполнителя и похожие артисты — в пару строк кода.</span>
+            <span class="lang-en">The Deezer chart, an artist's top tracks and related artists in a couple of lines.</span>
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg>
+          </div>
+          <h3><span class="lang-ru">30-секундные превью</span><span class="lang-en">30-second previews</span></h3>
+          <p>
+            <span class="lang-ru">Прямое скачивание с серверов Deezer. Атомарная запись — без битых файлов.</span>
+            <span class="lang-en">Downloaded directly from Deezer. Atomic writes mean no broken files.</span>
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <h3><span class="lang-ru">Полные треки</span><span class="lang-en">Full tracks</span></h3>
+          <p>
+            <span class="lang-ru">Поиск на YouTube через yt-dlp, только аудио bestaudio/best и конвертация в MP3 через ffmpeg.</span>
+            <span class="lang-en">YouTube search via yt-dlp, audio-only bestaudio/best and MP3 conversion with ffmpeg.</span>
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4a1 1 0 0 1 1-1h9z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>
+          </div>
+          <h3><span class="lang-ru">Чистые ID3-теги</span><span class="lang-en">Clean ID3 tags</span></h3>
+          <p>
+            <span class="lang-ru">Название, исполнитель, альбом и обложка максимального качества через mutagen.</span>
+            <span class="lang-en">Title, artist, album and the highest-quality cover art via mutagen.</span>
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+          </div>
+          <h3><span class="lang-ru">CLI и JSON</span><span class="lang-en">CLI and JSON</span></h3>
+          <p>
+            <span class="lang-ru">Все основные операции из терминала. Флаг --json для скриптов и автоматизации.</span>
+            <span class="lang-en">Every core operation from the terminal. The --json flag for scripts and automation.</span>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= DOCS ================= -->
+  <section class="docs" id="docs">
+    <div class="container docs-grid">
+      <aside class="sidebar">
+        <div class="lang-ru">
+          <div class="sidebar-title">Документация</div>
+          <a href="#ru-quickstart" class="active">01 · Быстрый старт</a>
+          <a href="#ru-install">02 · Установка</a>
+          <a href="#ru-config">03 · Конфигурация</a>
+          <a href="#ru-api">04 · Публичный API</a>
+          <a href="#ru-models">05 · Модели</a>
+          <a href="#ru-cli">06 · CLI</a>
+          <a href="#ru-errors">07 · Исключения</a>
+          <a href="#ru-internals">08 · Как это работает</a>
+          <a href="#ru-dev">09 · Разработка</a>
+          <a href="#ru-legal">10 · Лицензия</a>
+        </div>
+        <div class="lang-en">
+          <div class="sidebar-title">Documentation</div>
+          <a href="#en-quickstart" class="active">01 · Quick start</a>
+          <a href="#en-install">02 · Installation</a>
+          <a href="#en-config">03 · Configuration</a>
+          <a href="#en-api">04 · Public API</a>
+          <a href="#en-models">05 · Models</a>
+          <a href="#en-cli">06 · CLI</a>
+          <a href="#en-errors">07 · Exceptions</a>
+          <a href="#en-internals">08 · How it works</a>
+          <a href="#en-dev">09 · Development</a>
+          <a href="#en-legal">10 · License</a>
+        </div>
+      </aside>
+
+      <div class="docs-content">
+        <div class="lang-ru" lang="ru">
+
+          <section class="doc-section" id="ru-quickstart">
+            <div class="doc-head"><span class="section-num">01</span><h2>Быстрый старт</h2></div>
+            <p>Три функции покрывают основной сценарий: найти трек, скачать превью и получить полный MP3 с тегами и обложкой.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">quickstart.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import full, preview, search
+
+tracks = search("Daft Punk Get Lucky", limit=5)
+track = tracks[0]
+
+print(track.display_name)   # Daft Punk - Get Lucky
+print(track.duration_text)  # 4:08
+
+preview(track)              # 30-секундное превью Deezer
+result = full(track)        # YouTube -> MP3 -> ID3 + обложка
+
+print(result.path)
+print(result.tagged, result.cover_embedded)</code></pre>
+            </div>
+            <div class="callout info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <p>По умолчанию полные треки сохраняются в <code>./downloads</code>, превью — в <code>./downloads/previews</code>. Имена файлов: <code>Исполнитель - Название.mp3</code> и <code>Исполнитель - Название (preview).mp3</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-install">
+            <div class="doc-head"><span class="section-num">02</span><h2>Установка</h2></div>
+            <p>Нужен Python <strong>3.10+</strong>. Установка из PyPI:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">pip install fastmusic</code></pre>
+            </div>
+
+            <h3>ffmpeg</h3>
+            <p><code>ffmpeg</code> нужен только для полных треков. Если его нет в <code>PATH</code>, укажите путь через <code>ffmpeg_path</code> или переменную <code>FASTMUSIC_FFMPEG</code>.</p>
+            <div class="os-grid">
+              <div class="os-card"><h4>Windows</h4><code>winget install Gyan.FFmpeg</code></div>
+              <div class="os-card"><h4>macOS</h4><code>brew install ffmpeg</code></div>
+              <div class="os-card"><h4>Debian / Ubuntu</h4><code>sudo apt install ffmpeg</code></div>
+            </div>
+
+            <h3>Установка для разработки</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">git clone https://github.com/fastmusic/fastmusic.git
+cd fastmusic
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
+
+pip install -e ".[dev]"</code></pre>
+            </div>
+            <div class="callout tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <p>Проверить установку: <code>python -m fastmusic --version</code>. Команда <code>fastmusic</code> появляется после установки пакета.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-config">
+            <div class="doc-head"><span class="section-num">03</span><h2>Конфигурация</h2></div>
+            <p>Для токена Deezer, своих папок, таймаутов и собственного экземпляра загрузчика используйте <code>FastMusicClient</code>:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">config.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import FastMusicClient
+
+client = FastMusicClient(
+    token="YOUR_DEEZER_TOKEN",  # необязательно
+    download_dir="music",
+    preview_dir="music/previews",
+    throttle_interval=0.2,      # пауза между запросами к Deezer
+    ffmpeg_path="C:/ffmpeg/bin/ffmpeg.exe",
+    timeout=30.0,
+)
+
+track = client.search("Daft Punk Get Lucky", limit=1)[0]
+result = client.full(track, embed_cover=True)</code></pre>
+            </div>
+
+            <h3>Переменные окружения</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Переменная</th><th>Назначение</th></tr></thead>
+                <tbody>
+                  <tr><td><code>DEEZER_TOKEN</code></td><td>токен Deezer API (необязательно)</td></tr>
+                  <tr><td><code>FASTMUSIC_DEEZER_TOKEN</code></td><td>альтернативное имя токена, приоритет выше</td></tr>
+                  <tr><td><code>FASTMUSIC_DOWNLOAD_DIR</code></td><td>папка загрузок по умолчанию</td></tr>
+                  <tr><td><code>FASTMUSIC_FFMPEG</code></td><td>явный путь к <code>ffmpeg</code></td></tr>
+                  <tr><td><code>FFMPEG_PATH</code></td><td>резервное имя для пути к <code>ffmpeg</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Глобальный клиент</h3>
+            <p>Функции верхнего уровня используют лениво создаваемый клиент. Его можно перенастроить или заменить:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">configure.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import configure, get_client
+
+configure(download_dir="music", throttle_interval=0.1)
+print(get_client().download_dir)</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-api">
+            <div class="doc-head"><span class="section-num">04</span><h2>Публичный API</h2></div>
+            <p>Все функции доступны напрямую из пакета <code>fastmusic</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Функция</th><th>Описание</th></tr></thead>
+                <tbody>
+                  <tr><td><code>search(query, limit=20)</code></td><td>поиск треков</td></tr>
+                  <tr><td><code>search_tracks(query, limit=20)</code></td><td>явный алиас <code>search</code></td></tr>
+                  <tr><td><code>search_albums(query, limit=20)</code></td><td>поиск альбомов</td></tr>
+                  <tr><td><code>search_artists(query, limit=20)</code></td><td>поиск исполнителей</td></tr>
+                  <tr><td><code>search_all(query, limit=20)</code></td><td>треки, альбомы и исполнители за один вызов</td></tr>
+                  <tr><td><code>charts(limit=20)</code></td><td>чарт Deezer</td></tr>
+                  <tr><td><code>artist_top(artist_id, limit=10)</code></td><td>топ треков исполнителя</td></tr>
+                  <tr><td><code>related_artists(artist_id, limit=10)</code></td><td>похожие исполнители</td></tr>
+                  <tr><td><code>get_track(track_id)</code></td><td>метаданные трека</td></tr>
+                  <tr><td><code>get_album(album_id)</code></td><td>метаданные альбома</td></tr>
+                  <tr><td><code>get_artist(artist_id)</code></td><td>метаданные исполнителя</td></tr>
+                  <tr><td><code>preview(track, destination=None, overwrite=False)</code></td><td>скачать 30-секундное превью</td></tr>
+                  <tr><td><code>full(track, destination=None, overwrite=False, embed_tags=True, embed_cover=True, queries=None)</code></td><td>скачать полный MP3</td></tr>
+                  <tr><td><code>download(track, kind="full", ...)</code></td><td>универсальная загрузка: <code>"preview"</code> или <code>"full"</code></td></tr>
+                  <tr><td><code>cleanup_previews()</code></td><td>удалить папку превью и вернуть число файлов</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Примеры</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">api.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import artist_top, charts, get_album, related_artists
+
+for track in charts(limit=10):
+    print(track.display_name)
+
+album = get_album(302127)
+top = artist_top(27, limit=5)
+similar = related_artists(27, limit=5)</code></pre>
+            </div>
+
+            <h3>Куда сохраняются файлы</h3>
+            <p><code>destination</code> может быть папкой или полным путём к файлу <code>.mp3</code>:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">destination.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">preview(track, "music/previews")        # папка
+full(track, "music/Get Lucky.mp3")      # точный путь к файлу
+full(track, overwrite=True)             # перезаписать существующий</code></pre>
+            </div>
+
+            <h3>Поведение загрузки</h3>
+            <ul>
+              <li>Если <code>overwrite=False</code> и файл уже существует и не пуст, он переиспользуется (<code>DownloadResult.reused_existing == True</code>).</li>
+              <li>Превью скачивается напрямую по <code>track.preview_url</code> и сохраняется атомарно через временный файл <code>.part</code>.</li>
+              <li>Полный трек ищется в YouTube с несколькими запасными запросами; свои можно передать через <code>queries</code>.</li>
+              <li>Ошибка записи тегов не удаляет успешно скачанный файл — вернётся <code>DownloadResult.tagged == False</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="ru-models">
+            <div class="doc-head"><span class="section-num">05</span><h2>Модели</h2></div>
+            <p>Все модели — <code>@dataclass(frozen=True, slots=True)</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Модель</th><th>Поля и свойства</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Track</code></td><td><code>id</code>, <code>title</code>, <code>artist</code>, <code>album</code>, <code>duration</code>, <code>preview_url</code>, <code>cover_url</code>, <code>cover_small</code>, <code>release_date</code>; свойства <code>display_name</code>, <code>duration_text</code>, <code>deezer_url</code>, <code>search_query</code>, <code>preview</code></td></tr>
+                  <tr><td><code>Album</code></td><td><code>id</code>, <code>title</code>, <code>artist</code>, <code>cover_url</code>, <code>cover_small</code>, <code>track_count</code>, <code>release_date</code>, <code>record_type</code>; свойства <code>artist_name</code>, <code>deezer_url</code></td></tr>
+                  <tr><td><code>Artist</code></td><td><code>id</code>, <code>name</code>, <code>picture_url</code>, <code>picture_small</code>, <code>fans</code>, <code>albums</code>; свойство <code>deezer_url</code></td></tr>
+                  <tr><td><code>DownloadResult</code></td><td><code>track</code>, <code>path</code>, <code>kind</code> (<code>"preview"</code> / <code>"full"</code>), <code>tagged</code>, <code>cover_embedded</code>, <code>reused_existing</code>, <code>size_bytes</code>; свойства <code>is_preview</code>, <code>source</code></td></tr>
+                  <tr><td><code>SearchResults</code></td><td><code>query</code>, <code>tracks</code>, <code>albums</code>, <code>artists</code>; свойства <code>total</code>, <code>__len__</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">models.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import Album, Artist, DownloadResult, SearchResults, Track
+
+track: Track
+album: Album
+artist: Artist
+result: DownloadResult
+results: SearchResults</code></pre>
+            </div>
+            <p><code>Track.cover_url</code> содержит максимальное доступное качество обложки: <code>cover_xl</code> → <code>cover_big</code> → <code>cover_medium</code> → <code>cover</code>.</p>
+          </section>
+
+          <section class="doc-section" id="ru-cli">
+            <div class="doc-head"><span class="section-num">06</span><h2>CLI</h2></div>
+            <p>Точка входа <code>fastmusic</code> устанавливается вместе с пакетом. Также работает <code>python -m fastmusic</code>.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">fastmusic search "Daft Punk Get Lucky" --limit 5
+fastmusic search "Daft Punk" --kind albums --limit 5
+fastmusic charts --limit 10
+fastmusic preview 3135556 --output downloads
+fastmusic download 3135556
+fastmusic download "Daft Punk - Get Lucky" --output music
+fastmusic track 3135556
+fastmusic album 302127
+fastmusic artist 27
+fastmusic --json search "Daft Punk" --limit 2</code></pre>
+            </div>
+
+            <h3>Команды</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Команда</th><th>Описание</th></tr></thead>
+                <tbody>
+                  <tr><td><code>search QUERY [--limit N] [--kind tracks|albums|artists|all]</code></td><td>поиск в Deezer</td></tr>
+                  <tr><td><code>charts [--limit N]</code></td><td>чарт Deezer</td></tr>
+                  <tr><td><code>preview TRACK [-o PATH] [--overwrite]</code></td><td>скачать превью</td></tr>
+                  <tr><td><code>download TRACK [-o PATH] [--overwrite]</code></td><td>скачать полный трек, алиас <code>full</code></td></tr>
+                  <tr><td><code>track ID</code></td><td>метаданные трека</td></tr>
+                  <tr><td><code>album ID</code></td><td>метаданные альбома</td></tr>
+                  <tr><td><code>artist ID</code></td><td>метаданные исполнителя</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Глобальные параметры</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Флаг</th><th>Назначение</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--token</code></td><td>токен Deezer</td></tr>
+                  <tr><td><code>--download-dir</code></td><td>папка загрузок</td></tr>
+                  <tr><td><code>--ffmpeg</code></td><td>путь к <code>ffmpeg</code></td></tr>
+                  <tr><td><code>--throttle</code></td><td>пауза между запросами к Deezer</td></tr>
+                  <tr><td><code>--json</code></td><td>вывод в JSON</td></tr>
+                  <tr><td><code>-v</code>, <code>--verbose</code></td><td>подробное логирование</td></tr>
+                  <tr><td><code>--version</code></td><td>версия пакета</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+              <p>Глобальные параметры указываются <strong>до</strong> названия команды: <code>fastmusic --download-dir music --verbose download 3135556</code>.</p>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">python -m fastmusic --version
+python -m fastmusic --json charts --limit 3</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-errors">
+            <div class="doc-head"><span class="section-num">07</span><h2>Исключения</h2></div>
+            <p>Все ошибки наследуются от <code>FastMusicError</code>:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">exceptions.txt</span><span class="code-lang">text</span></div>
+              <pre><code class="language-text">FastMusicError
+├── ConfigurationError
+├── DeezerError
+├── InvalidQueryError
+├── NotFoundError
+│   ├── TrackNotFoundError
+│   ├── AlbumNotFoundError
+│   └── ArtistNotFoundError
+├── PreviewUnavailableError
+├── DownloadError
+│   ├── FFmpegNotFoundError
+│   └── YouTubeError
+└── TaggingError</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">errors.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import FastMusicError, PreviewUnavailableError, preview
+
+try:
+    preview(track)
+except PreviewUnavailableError:
+    print("У трека нет Deezer-превью")
+except FastMusicError as exc:
+    print(f"Ошибка: {exc}")</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-internals">
+            <div class="doc-head"><span class="section-num">08</span><h2>Как это работает</h2></div>
+            <div class="steps">
+              <div class="step">
+                <span class="step-num">1</span>
+                <div><h4>Deezer API</h4><p>Поиск, метаданные, чарты и 30-секундные превью. Запросы сериализуются с настраиваемым троттлингом.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>
+                <div><h4>Превью</h4><p>Скачивается напрямую по <code>track.preview_url</code> и сохраняется атомарно через временный файл <code>.part</code>.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>
+                <div><h4>Полный трек</h4><p>Ищется в YouTube через <code>yt-dlp</code> с несколькими запасными запросами. Скачивается только <code>bestaudio/best</code>, затем <code>ffmpeg</code> конвертирует его в MP3.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">4</span>
+                <div><h4>Теги</h4><p><code>mutagen</code> пишет <code>TIT2</code>, <code>TPE1</code>, <code>TALB</code>, <code>TPE2</code> и <code>APIC</code>. Обложка берётся в максимальном качестве.</p></div>
+              </div>
+            </div>
+            <div class="callout info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <p>Если <code>ffmpeg</code> не найден, выбрасывается <code>FFmpegNotFoundError</code> ещё до загрузки. Если не удалось записать теги, файл всё равно возвращается, а <code>DownloadResult.tagged</code> будет <code>False</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-dev">
+            <div class="doc-head"><span class="section-num">09</span><h2>Разработка и тесты</h2></div>
+            <p>Все <strong>68 тестов</strong> полностью изолированы от сети: Deezer, HTTP-сессии, <code>yt-dlp</code> и тегирование подменяются моками.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">pip install -e ".[dev]"
+pytest
+pytest --cov=fastmusic --cov-report=term-missing
+ruff check .
+ruff format --check .
+mypy</code></pre>
+            </div>
+            <h3>Сборка и публикация</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">python -m build
+twine check dist/*
+twine upload dist/*</code></pre>
+            </div>
+            <p>Перед публикацией обновите версию в <code>pyproject.toml</code> и <code>src/fastmusic/__init__.py</code>.</p>
+            <div class="callout tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <p>Эта страница лежит в <code>docs/index.html</code>. Её можно открыть напрямую в браузере или опубликовать через GitHub Pages: Settings → Pages → <code>/docs</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="ru-legal">
+            <div class="doc-head"><span class="section-num">10</span><h2>Правовая заметка и лицензия</h2></div>
+            <div class="callout warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+              <p>Библиотека — инструмент. Превью предоставляются Deezer, полные треки загружаются с YouTube. Используйте её только для контента, который вы вправе скачивать, и соблюдайте условия использования Deezer, YouTube и законодательство вашей страны. Авторы не несут ответственности за неправомерное использование.</p>
+            </div>
+            <p>Лицензия — <strong>MIT</strong>. См. файл <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">LICENSE</a>.</p>
+          </section>
+
+        </div>
+        <div class="lang-en" lang="en">
+
+          <section class="doc-section" id="en-quickstart">
+            <div class="doc-head"><span class="section-num">01</span><h2>Quick start</h2></div>
+            <p>Three functions cover the main workflow: find a track, download a preview and get a full MP3 with tags and cover art.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">quickstart.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import full, preview, search
+
+tracks = search("Daft Punk Get Lucky", limit=5)
+track = tracks[0]
+
+print(track.display_name)   # Daft Punk - Get Lucky
+print(track.duration_text)  # 4:08
+
+preview(track)              # 30-second Deezer preview
+result = full(track)        # YouTube -> MP3 -> ID3 + cover
+
+print(result.path)
+print(result.tagged, result.cover_embedded)</code></pre>
+            </div>
+            <div class="callout info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <p>By default, full tracks are saved to <code>./downloads</code> and previews to <code>./downloads/previews</code>. File names are <code>Artist - Title.mp3</code> and <code>Artist - Title (preview).mp3</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-install">
+            <div class="doc-head"><span class="section-num">02</span><h2>Installation</h2></div>
+            <p>Python <strong>3.10+</strong> is required. Install from PyPI:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">pip install fastmusic</code></pre>
+            </div>
+
+            <h3>ffmpeg</h3>
+            <p><code>ffmpeg</code> is only needed for full tracks. If it is not in <code>PATH</code>, pass its location via <code>ffmpeg_path</code> or the <code>FASTMUSIC_FFMPEG</code> environment variable.</p>
+            <div class="os-grid">
+              <div class="os-card"><h4>Windows</h4><code>winget install Gyan.FFmpeg</code></div>
+              <div class="os-card"><h4>macOS</h4><code>brew install ffmpeg</code></div>
+              <div class="os-card"><h4>Debian / Ubuntu</h4><code>sudo apt install ffmpeg</code></div>
+            </div>
+
+            <h3>Development install</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">git clone https://github.com/fastmusic/fastmusic.git
+cd fastmusic
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
+
+pip install -e ".[dev]"</code></pre>
+            </div>
+            <div class="callout tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <p>Check the install with <code>python -m fastmusic --version</code>. The <code>fastmusic</code> command becomes available after installation.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-config">
+            <div class="doc-head"><span class="section-num">03</span><h2>Configuration</h2></div>
+            <p>Use <code>FastMusicClient</code> for a Deezer token, custom directories, timeouts and a custom downloader instance:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">config.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import FastMusicClient
+
+client = FastMusicClient(
+    token="YOUR_DEEZER_TOKEN",  # optional
+    download_dir="music",
+    preview_dir="music/previews",
+    throttle_interval=0.2,      # delay between Deezer requests
+    ffmpeg_path="C:/ffmpeg/bin/ffmpeg.exe",
+    timeout=30.0,
+)
+
+track = client.search("Daft Punk Get Lucky", limit=1)[0]
+result = client.full(track, embed_cover=True)</code></pre>
+            </div>
+
+            <h3>Environment variables</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>DEEZER_TOKEN</code></td><td>Deezer API token (optional)</td></tr>
+                  <tr><td><code>FASTMUSIC_DEEZER_TOKEN</code></td><td>alternative token name, higher priority</td></tr>
+                  <tr><td><code>FASTMUSIC_DOWNLOAD_DIR</code></td><td>default download directory</td></tr>
+                  <tr><td><code>FASTMUSIC_FFMPEG</code></td><td>explicit path to <code>ffmpeg</code></td></tr>
+                  <tr><td><code>FFMPEG_PATH</code></td><td>fallback name for the ffmpeg path</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Global client</h3>
+            <p>Top-level functions use a lazily created client. You can reconfigure or replace it:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">configure.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import configure, get_client
+
+configure(download_dir="music", throttle_interval=0.1)
+print(get_client().download_dir)</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-api">
+            <div class="doc-head"><span class="section-num">04</span><h2>Public API</h2></div>
+            <p>Every function is available directly from the <code>fastmusic</code> package.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Function</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>search(query, limit=20)</code></td><td>search tracks</td></tr>
+                  <tr><td><code>search_tracks(query, limit=20)</code></td><td>explicit alias for <code>search</code></td></tr>
+                  <tr><td><code>search_albums(query, limit=20)</code></td><td>search albums</td></tr>
+                  <tr><td><code>search_artists(query, limit=20)</code></td><td>search artists</td></tr>
+                  <tr><td><code>search_all(query, limit=20)</code></td><td>tracks, albums and artists in one call</td></tr>
+                  <tr><td><code>charts(limit=20)</code></td><td>Deezer chart</td></tr>
+                  <tr><td><code>artist_top(artist_id, limit=10)</code></td><td>an artist's top tracks</td></tr>
+                  <tr><td><code>related_artists(artist_id, limit=10)</code></td><td>related artists</td></tr>
+                  <tr><td><code>get_track(track_id)</code></td><td>track metadata</td></tr>
+                  <tr><td><code>get_album(album_id)</code></td><td>album metadata</td></tr>
+                  <tr><td><code>get_artist(artist_id)</code></td><td>artist metadata</td></tr>
+                  <tr><td><code>preview(track, destination=None, overwrite=False)</code></td><td>download a 30-second preview</td></tr>
+                  <tr><td><code>full(track, destination=None, overwrite=False, embed_tags=True, embed_cover=True, queries=None)</code></td><td>download a full MP3</td></tr>
+                  <tr><td><code>download(track, kind="full", ...)</code></td><td>generic download: <code>"preview"</code> or <code>"full"</code></td></tr>
+                  <tr><td><code>cleanup_previews()</code></td><td>delete the preview directory and return the file count</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Examples</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">api.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import artist_top, charts, get_album, related_artists
+
+for track in charts(limit=10):
+    print(track.display_name)
+
+album = get_album(302127)
+top = artist_top(27, limit=5)
+similar = related_artists(27, limit=5)</code></pre>
+            </div>
+
+            <h3>Where files are saved</h3>
+            <p><code>destination</code> may be a directory or a full <code>.mp3</code> path:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">destination.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">preview(track, "music/previews")        # directory
+full(track, "music/Get Lucky.mp3")      # exact file path
+full(track, overwrite=True)             # overwrite an existing file</code></pre>
+            </div>
+
+            <h3>Download behavior</h3>
+            <ul>
+              <li>If <code>overwrite=False</code> and a non-empty file already exists, it is reused (<code>DownloadResult.reused_existing == True</code>).</li>
+              <li>A preview is downloaded directly from <code>track.preview_url</code> and saved atomically through a temporary <code>.part</code> file.</li>
+              <li>A full track is searched on YouTube with several fallback queries; pass your own with <code>queries</code>.</li>
+              <li>A tagging failure never deletes a successfully downloaded file — the result has <code>DownloadResult.tagged == False</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="en-models">
+            <div class="doc-head"><span class="section-num">05</span><h2>Models</h2></div>
+            <p>All models are <code>@dataclass(frozen=True, slots=True)</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Model</th><th>Fields and properties</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Track</code></td><td><code>id</code>, <code>title</code>, <code>artist</code>, <code>album</code>, <code>duration</code>, <code>preview_url</code>, <code>cover_url</code>, <code>cover_small</code>, <code>release_date</code>; properties <code>display_name</code>, <code>duration_text</code>, <code>deezer_url</code>, <code>search_query</code>, <code>preview</code></td></tr>
+                  <tr><td><code>Album</code></td><td><code>id</code>, <code>title</code>, <code>artist</code>, <code>cover_url</code>, <code>cover_small</code>, <code>track_count</code>, <code>release_date</code>, <code>record_type</code>; properties <code>artist_name</code>, <code>deezer_url</code></td></tr>
+                  <tr><td><code>Artist</code></td><td><code>id</code>, <code>name</code>, <code>picture_url</code>, <code>picture_small</code>, <code>fans</code>, <code>albums</code>; property <code>deezer_url</code></td></tr>
+                  <tr><td><code>DownloadResult</code></td><td><code>track</code>, <code>path</code>, <code>kind</code> (<code>"preview"</code> / <code>"full"</code>), <code>tagged</code>, <code>cover_embedded</code>, <code>reused_existing</code>, <code>size_bytes</code>; properties <code>is_preview</code>, <code>source</code></td></tr>
+                  <tr><td><code>SearchResults</code></td><td><code>query</code>, <code>tracks</code>, <code>albums</code>, <code>artists</code>; properties <code>total</code>, <code>__len__</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">models.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import Album, Artist, DownloadResult, SearchResults, Track
+
+track: Track
+album: Album
+artist: Artist
+result: DownloadResult
+results: SearchResults</code></pre>
+            </div>
+            <p><code>Track.cover_url</code> holds the highest available cover quality: <code>cover_xl</code> → <code>cover_big</code> → <code>cover_medium</code> → <code>cover</code>.</p>
+          </section>
+
+          <section class="doc-section" id="en-cli">
+            <div class="doc-head"><span class="section-num">06</span><h2>CLI</h2></div>
+            <p>The <code>fastmusic</code> entry point is installed with the package. <code>python -m fastmusic</code> also works.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">fastmusic search "Daft Punk Get Lucky" --limit 5
+fastmusic search "Daft Punk" --kind albums --limit 5
+fastmusic charts --limit 10
+fastmusic preview 3135556 --output downloads
+fastmusic download 3135556
+fastmusic download "Daft Punk - Get Lucky" --output music
+fastmusic track 3135556
+fastmusic album 302127
+fastmusic artist 27
+fastmusic --json search "Daft Punk" --limit 2</code></pre>
+            </div>
+
+            <h3>Commands</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Command</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>search QUERY [--limit N] [--kind tracks|albums|artists|all]</code></td><td>search Deezer</td></tr>
+                  <tr><td><code>charts [--limit N]</code></td><td>Deezer chart</td></tr>
+                  <tr><td><code>preview TRACK [-o PATH] [--overwrite]</code></td><td>download a preview</td></tr>
+                  <tr><td><code>download TRACK [-o PATH] [--overwrite]</code></td><td>download a full track, alias <code>full</code></td></tr>
+                  <tr><td><code>track ID</code></td><td>track metadata</td></tr>
+                  <tr><td><code>album ID</code></td><td>album metadata</td></tr>
+                  <tr><td><code>artist ID</code></td><td>artist metadata</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Global options</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Flag</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--token</code></td><td>Deezer token</td></tr>
+                  <tr><td><code>--download-dir</code></td><td>download directory</td></tr>
+                  <tr><td><code>--ffmpeg</code></td><td>path to <code>ffmpeg</code></td></tr>
+                  <tr><td><code>--throttle</code></td><td>delay between Deezer requests</td></tr>
+                  <tr><td><code>--json</code></td><td>JSON output</td></tr>
+                  <tr><td><code>-v</code>, <code>--verbose</code></td><td>verbose logging</td></tr>
+                  <tr><td><code>--version</code></td><td>package version</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+              <p>Global options go <strong>before</strong> the command name: <code>fastmusic --download-dir music --verbose download 3135556</code>.</p>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">python -m fastmusic --version
+python -m fastmusic --json charts --limit 3</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-errors">
+            <div class="doc-head"><span class="section-num">07</span><h2>Exceptions</h2></div>
+            <p>Every error inherits from <code>FastMusicError</code>:</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">exceptions.txt</span><span class="code-lang">text</span></div>
+              <pre><code class="language-text">FastMusicError
+├── ConfigurationError
+├── DeezerError
+├── InvalidQueryError
+├── NotFoundError
+│   ├── TrackNotFoundError
+│   ├── AlbumNotFoundError
+│   └── ArtistNotFoundError
+├── PreviewUnavailableError
+├── DownloadError
+│   ├── FFmpegNotFoundError
+│   └── YouTubeError
+└── TaggingError</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">errors.py</span><span class="code-lang">python</span></div>
+              <pre><code class="language-python">from fastmusic import FastMusicError, PreviewUnavailableError, preview
+
+try:
+    preview(track)
+except PreviewUnavailableError:
+    print("This track has no Deezer preview")
+except FastMusicError as exc:
+    print(f"Error: {exc}")</code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-internals">
+            <div class="doc-head"><span class="section-num">08</span><h2>How it works</h2></div>
+            <div class="steps">
+              <div class="step">
+                <span class="step-num">1</span>
+                <div><h4>Deezer API</h4><p>Search, metadata, charts and 30-second previews. Requests are serialized with a configurable throttle.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>
+                <div><h4>Preview</h4><p>Downloaded directly from <code>track.preview_url</code> and saved atomically through a temporary <code>.part</code> file.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>
+                <div><h4>Full track</h4><p>Searched on YouTube with <code>yt-dlp</code> using several fallback queries. Only <code>bestaudio/best</code> is downloaded, then <code>ffmpeg</code> converts it to MP3.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num">4</span>
+                <div><h4>Tags</h4><p><code>mutagen</code> writes <code>TIT2</code>, <code>TPE1</code>, <code>TALB</code>, <code>TPE2</code> and <code>APIC</code>. The cover is fetched at the highest available quality.</p></div>
+              </div>
+            </div>
+            <div class="callout info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <p>If <code>ffmpeg</code> is missing, <code>FFmpegNotFoundError</code> is raised before any download. If tagging fails, the file is still returned and <code>DownloadResult.tagged</code> is <code>False</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-dev">
+            <div class="doc-head"><span class="section-num">09</span><h2>Development and tests</h2></div>
+            <p>All <strong>68 tests</strong> are fully offline: Deezer, HTTP sessions, <code>yt-dlp</code> and tagging are mocked.</p>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">pip install -e ".[dev]"
+pytest
+pytest --cov=fastmusic --cov-report=term-missing
+ruff check .
+ruff format --check .
+mypy</code></pre>
+            </div>
+            <h3>Build and publish</h3>
+            <div class="code">
+              <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
+              <pre><code class="language-bash">python -m build
+twine check dist/*
+twine upload dist/*</code></pre>
+            </div>
+            <p>Update the version in <code>pyproject.toml</code> and <code>src/fastmusic/__init__.py</code> before publishing.</p>
+            <div class="callout tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <p>This page lives in <code>docs/index.html</code>. Open it directly in a browser or publish it with GitHub Pages: Settings → Pages → <code>/docs</code>.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="en-legal">
+            <div class="doc-head"><span class="section-num">10</span><h2>Legal notice and license</h2></div>
+            <div class="callout warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+              <p>This library is a tool. Previews are provided by Deezer; full tracks are downloaded from YouTube. Use it only for content you have the right to download, and comply with the Deezer and YouTube terms of service and the laws of your country. The authors are not responsible for misuse.</p>
+            </div>
+            <p>License — <strong>MIT</strong>. See the <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">LICENSE</a> file.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="fastmusic">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>fastmusic<span class="brand-dot">.</span></span>
+      </a>
+      <p>
+        <span class="lang-ru">Типизированная Python-библиотека для поиска музыки, превью и полных MP3 с чистыми тегами.</span>
+        <span class="lang-en">A typed Python library for music search, previews and full MP3s with clean tags.</span>
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="https://pypi.org/project/fastmusic/" target="_blank" rel="noopener">PyPI ↗</a>
+      <a href="https://github.com/fastmusic/fastmusic" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/fastmusic/fastmusic/issues" target="_blank" rel="noopener">Issues ↗</a>
+      <a href="https://github.com/fastmusic/fastmusic/blob/main/README.md">README</a>
+      <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">MIT</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> fastmusic</span>
+    <span>v0.1.0 · Python 3.10+ · MIT</span>
+  </div>
+</footer>
+
+<button type="button" class="to-top" aria-label="Наверх / Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+if (window.hljs) {
+  window.hljs.configure({ ignoreUnescapedHTML: true });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    window.hljs.highlightElement(block);
+  });
+}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  var STORAGE_KEY = 'fastmusic-lang';
+
+  var copyIcon = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var checkIcon = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var sidebarLinks = Array.prototype.slice.call(document.querySelectorAll('.sidebar a'));
+
+  function setLang(lang, persist) {
+    if (lang !== 'en') lang = 'ru';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    if (persist !== false) {
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    }
+    buttons.forEach(function (btn) {
+      var active = btn.getAttribute('data-set-lang') === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.title = lang === 'ru' ? 'fastmusic — документация' : 'fastmusic — documentation';
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute('content', lang === 'ru'
+        ? 'fastmusic — типизированная Python-библиотека: поиск Deezer, 30-секундные превью, полные MP3 с YouTube, ID3-теги и обложки.'
+        : 'fastmusic — a typed Python library: Deezer search, 30-second previews, full MP3s from YouTube, ID3 tags and cover art.');
+    }
+    updateActiveLink();
+  }
+
+  var hash = window.location.hash || '';
+  var stored = null;
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  var initial = 'ru';
+  if (hash.indexOf('#en-') === 0) {
+    initial = 'en';
+  } else if (hash.indexOf('#ru-') === 0) {
+    initial = 'ru';
+  } else if (stored === 'ru' || stored === 'en') {
+    initial = stored;
+  } else if ((navigator.language || '').toLowerCase().indexOf('ru') !== 0) {
+    initial = 'en';
+  }
+  setLang(initial, false);
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('data-set-lang');
+      var active = document.querySelector('.sidebar a.active');
+      var suffix = active ? (active.getAttribute('href') || '').replace(/^#(ru|en)-/, '') : null;
+      setLang(next, true);
+      if (suffix) {
+        var target = document.getElementById(next + '-' + suffix);
+        if (target) {
+          window.setTimeout(function () {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 30);
+        }
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var previous = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = checkIcon;
+      window.setTimeout(function () {
+        btn.innerHTML = previous;
+        btn.classList.remove('copied');
+      }, 1400);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy-text'), btn);
+    });
+  });
+
+  document.querySelectorAll('.code').forEach(function (block) {
+    var head = block.querySelector('.code-head');
+    var pre = block.querySelector('pre');
+    if (!head || !pre) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn code-copy';
+    btn.setAttribute('aria-label', 'Copy code / Скопировать код');
+    btn.innerHTML = copyIcon;
+    btn.addEventListener('click', function () {
+      copyText(pre.innerText || pre.textContent || '', btn);
+    });
+    head.appendChild(btn);
+  });
+
+  document.querySelectorAll('.waveform').forEach(function (wave) {
+    for (var i = 0; i < 28; i++) {
+      var bar = document.createElement('span');
+      var height = 22 + Math.round(Math.abs(Math.sin(i * 0.72)) * 68);
+      bar.style.setProperty('--h', height + '%');
+      bar.style.setProperty('--d', (i * -0.07).toFixed(2) + 's');
+      wave.appendChild(bar);
+    }
+  });
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { observer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  function updateActiveLink() {
+    var sections = sidebarLinks.map(function (link) {
+      var id = (link.getAttribute('href') || '').replace(/^#/, '');
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    var visible = sections.filter(function (section) {
+      return section.offsetParent !== null;
+    });
+
+    var current = visible.length ? visible[0] : null;
+    visible.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= 130) current = section;
+    });
+
+    sidebarLinks.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace(/^#/, '');
+      link.classList.toggle('active', !!current && current.id === id);
+    });
+  }
+
+  var toTop = document.querySelector('.to-top');
+
+  function updateToTop() {
+    if (toTop) toTop.classList.toggle('show', window.scrollY > 700);
+  }
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateActiveLink();
+      updateToTop();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updateActiveLink);
+
+  if (hash) {
+    window.requestAnimationFrame(function () {
+      var target = document.getElementById(hash.replace(/^#/, ''));
+      if (target) target.scrollIntoView();
+    });
+  }
+
+  updateActiveLink();
+  updateToTop();
+})();
+</script>
+</body>
+</html>

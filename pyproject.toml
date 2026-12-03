@@ -1,0 +1,122 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fastmusic"
+version = "0.1.0"
+description = "Search Deezer and download previews or full MP3 tracks from YouTube with clean ID3 tags."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "FastMusic contributors" }]
+keywords = [
+  "deezer",
+  "music",
+  "youtube",
+  "yt-dlp",
+  "mp3",
+  "id3",
+  "metadata",
+  "download",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "deezer-python>=6.0,<8",
+  "mutagen>=1.46",
+  "requests>=2.28",
+  "yt-dlp>=2024.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "twine>=5.0",
+  "types-requests>=2.31",
+]
+
+[project.scripts]
+fastmusic = "fastmusic.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fastmusic/fastmusic"
+Repository = "https://github.com/fastmusic/fastmusic"
+Documentation = "https://github.com/fastmusic/fastmusic/tree/main/docs"
+Issues = "https://github.com/fastmusic/fastmusic/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fastmusic"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/fastmusic",
+  "tests",
+  "docs",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["fastmusic"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fastmusic"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/fastmusic"]
+mypy_path = "src"
+ignore_missing_imports = true
+show_error_codes = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["mutagen.*", "deezer.*", "yt_dlp.*"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["fastmusic.tagger"]
+disallow_untyped_calls = false
