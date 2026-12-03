@@ -398,6 +398,8 @@ td:first-child{color:#cfd6e6}
   margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);
   color:var(--dim);font-size:11.5px;font-family:var(--mono);
 }
+.footer-bottom a{color:var(--muted);transition:color .2s}
+.footer-bottom a:hover{color:var(--text)}
 .to-top{
   position:fixed;right:22px;bottom:22px;z-index:40;display:grid;place-items:center;
   width:42px;height:42px;border-radius:12px;border:1px solid var(--border-2);
@@ -751,7 +753,7 @@ print(result.tagged, result.cover_embedded)</code></pre>
             <h3>Установка для разработки</h3>
             <div class="code">
               <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
-              <pre><code class="language-bash">git clone https://github.com/fastmusic/fastmusic.git
+              <pre><code class="language-bash">git clone https://github.com/vlad-abobus/FastMusicAPI.git
 cd fastmusic
 python -m venv .venv
 
@@ -1035,10 +1037,10 @@ mypy</code></pre>
 twine check dist/*
 twine upload dist/*</code></pre>
             </div>
-            <p>Перед публикацией обновите версию в <code>pyproject.toml</code> и <code>src/fastmusic/__init__.py</code>.</p>
+            <p>Перед релизом обновите версию в <code>pyproject.toml</code> и <code>src/fastmusic/__init__.py</code> и создайте тег <code>vX.Y.Z</code>. Публикация на PyPI выполняется workflow <code>release.yml</code> через Trusted Publishing при публикации GitHub Release.</p>
             <div class="callout tip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <p>Эта страница лежит в <code>docs/index.html</code>. Её можно открыть напрямую в браузере или опубликовать через GitHub Pages: Settings → Pages → <code>/docs</code>.</p>
+              <p>Живая версия этой страницы: <a href="https://vlad-abobus.github.io/FastMusicAPI/">vlad-abobus.github.io/FastMusicAPI</a>. Исходник лежит в <code>docs/index.html</code>. Участие — <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, безопасность — <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/SECURITY.md">SECURITY.md</a>.</p>
             </div>
           </section>
 
@@ -1048,7 +1050,7 @@ twine upload dist/*</code></pre>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
               <p>Библиотека — инструмент. Превью предоставляются Deezer, полные треки загружаются с YouTube. Используйте её только для контента, который вы вправе скачивать, и соблюдайте условия использования Deezer, YouTube и законодательство вашей страны. Авторы не несут ответственности за неправомерное использование.</p>
             </div>
-            <p>Лицензия — <strong>MIT</strong>. См. файл <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">LICENSE</a>.</p>
+            <p>Лицензия — <strong>MIT</strong>. См. файл <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/LICENSE">LICENSE</a>.</p>
           </section>
 
         </div>
@@ -1098,7 +1100,7 @@ print(result.tagged, result.cover_embedded)</code></pre>
             <h3>Development install</h3>
             <div class="code">
               <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">terminal</span><span class="code-lang">bash</span></div>
-              <pre><code class="language-bash">git clone https://github.com/fastmusic/fastmusic.git
+              <pre><code class="language-bash">git clone https://github.com/vlad-abobus/FastMusicAPI.git
 cd fastmusic
 python -m venv .venv
 
@@ -1382,10 +1384,10 @@ mypy</code></pre>
 twine check dist/*
 twine upload dist/*</code></pre>
             </div>
-            <p>Update the version in <code>pyproject.toml</code> and <code>src/fastmusic/__init__.py</code> before publishing.</p>
+            <p>Before a release, update the version in <code>pyproject.toml</code> and <code>src/fastmusic/__init__.py</code> and create a <code>vX.Y.Z</code> tag. Publishing to PyPI runs through <code>release.yml</code> with Trusted Publishing when a GitHub Release is published.</p>
             <div class="callout tip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <p>This page lives in <code>docs/index.html</code>. Open it directly in a browser or publish it with GitHub Pages: Settings → Pages → <code>/docs</code>.</p>
+              <p>Live version of this page: <a href="https://vlad-abobus.github.io/FastMusicAPI/">vlad-abobus.github.io/FastMusicAPI</a>. The source lives in <code>docs/index.html</code>. Contributing — <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, security — <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/SECURITY.md">SECURITY.md</a>.</p>
             </div>
           </section>
 
@@ -1395,7 +1397,7 @@ twine upload dist/*</code></pre>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
               <p>This library is a tool. Previews are provided by Deezer; full tracks are downloaded from YouTube. Use it only for content you have the right to download, and comply with the Deezer and YouTube terms of service and the laws of your country. The authors are not responsible for misuse.</p>
             </div>
-            <p>License — <strong>MIT</strong>. See the <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">LICENSE</a> file.</p>
+            <p>License — <strong>MIT</strong>. See the <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/LICENSE">LICENSE</a> file.</p>
           </section>
 
         </div>
@@ -1421,14 +1423,15 @@ twine upload dist/*</code></pre>
     </div>
     <div class="footer-links">
       <a href="https://pypi.org/project/fastmusic/" target="_blank" rel="noopener">PyPI ↗</a>
-      <a href="https://github.com/fastmusic/fastmusic" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://github.com/fastmusic/fastmusic/issues" target="_blank" rel="noopener">Issues ↗</a>
-      <a href="https://github.com/fastmusic/fastmusic/blob/main/README.md">README</a>
-      <a href="https://github.com/fastmusic/fastmusic/blob/main/LICENSE">MIT</a>
+      <a href="https://github.com/vlad-abobus/FastMusicAPI" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/vlad-abobus/FastMusicAPI/issues" target="_blank" rel="noopener">Issues ↗</a>
+      <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/README.md">README</a>
+      <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+      <a href="https://github.com/vlad-abobus/FastMusicAPI/blob/main/LICENSE">MIT</a>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© <span id="year">2026</span> fastmusic</span>
+    <span>© <span id="year">2026</span> fastmusic · <a href="https://github.com/vlad-abobus" target="_blank" rel="noopener">vlad-abobus</a></span>
     <span>v0.1.0 · Python 3.10+ · MIT</span>
   </div>
 </footer>
