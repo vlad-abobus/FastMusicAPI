@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="ru" data-lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fastmusic — documentation</title>
-<meta name="description" content="fastmusic — a typed Python library: Deezer search, 30-second previews, full MP3s from YouTube, ID3 tags and cover art.">
+<title>fastmusic — документация</title>
+<meta name="description" content="fastmusic — типизированная Python-библиотека: поиск Deezer, 30-секундные превью, полные MP3 с YouTube, ID3-теги и обложки.">
 <meta name="theme-color" content="#06070c">
 <meta property="og:title" content="fastmusic — documentation">
 <meta property="og:description" content="Typed Python library: Deezer search, 30-second previews, full MP3s from YouTube, ID3 tags and cover art.">
@@ -454,7 +454,8 @@ td:first-child{color:#cfd6e6}
     var stored = localStorage.getItem('fastmusic-lang');
     var lang = hash.indexOf('#en-') === 0 ? 'en'
       : hash.indexOf('#ru-') === 0 ? 'ru'
-      : (stored === 'ru' || stored === 'en' ? stored : 'en');
+      : (stored === 'ru' || stored === 'en' ? stored
+      : ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'));
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
     if (lang === 'en') document.title = 'fastmusic — documentation';
@@ -463,7 +464,7 @@ td:first-child{color:#cfd6e6}
 </script>
 </head>
 <body>
-<a class="skip-link" href="#docs">Skip to content / К содержанию</a>
+<a class="skip-link" href="#docs">К содержанию / Skip to content</a>
 <div class="bg-aurora" aria-hidden="true">
   <span class="orb orb-1"></span>
   <span class="orb orb-2"></span>
@@ -501,8 +502,8 @@ td:first-child{color:#cfd6e6}
 
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label="Language / Язык">
-        <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
-        <button type="button" data-set-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ru" class="active" aria-pressed="true">RU</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
       <a class="btn-pypi" href="https://pypi.org/project/fastmusic/" target="_blank" rel="noopener">PyPI ↗</a>
     </div>
@@ -1431,7 +1432,7 @@ twine upload dist/*</code></pre>
   </div>
   <div class="container footer-bottom">
     <span>© <span id="year">2026</span> fastmusic · <a href="https://github.com/vlad-abobus" target="_blank" rel="noopener">vlad-abobus</a></span>
-    <span>v0.1.2 · Python 3.10+ · MIT</span>
+    <span>v0.1.0 · Python 3.10+ · MIT</span>
   </div>
 </footer>
 
@@ -1487,13 +1488,15 @@ if (window.hljs) {
   var hash = window.location.hash || '';
   var stored = null;
   try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-  var initial = 'en';
+  var initial = 'ru';
   if (hash.indexOf('#en-') === 0) {
     initial = 'en';
   } else if (hash.indexOf('#ru-') === 0) {
     initial = 'ru';
   } else if (stored === 'ru' || stored === 'en') {
     initial = stored;
+  } else if ((navigator.language || '').toLowerCase().indexOf('ru') !== 0) {
+    initial = 'en';
   }
   setLang(initial, false);
 

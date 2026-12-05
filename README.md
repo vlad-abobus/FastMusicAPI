@@ -368,8 +368,7 @@ policy lives in [SECURITY.md](SECURITY.md), and changes are listed in
 
 The HTML documentation lives in [`docs/index.html`](docs/index.html); the live
 site is [vlad-abobus.github.io/FastMusicAPI](https://vlad-abobus.github.io/FastMusicAPI/).
-The page is bilingual with an RU/EN switch in the header and opens in English
-by default.
+The page is bilingual with an RU/EN switch in the header.
 
 <a id="en-legal"></a>
 
@@ -745,8 +744,7 @@ git push origin vX.Y.Z
 
 HTML-документация находится в [`docs/index.html`](docs/index.html), живая
 версия — [vlad-abobus.github.io/FastMusicAPI](https://vlad-abobus.github.io/FastMusicAPI/).
-Страница двуязычная: переключатель RU/EN находится в шапке; по умолчанию
-открывается английская версия.
+Страница двуязычная: переключатель RU/EN находится в шапке.
 
 <a id="ru-legal"></a>
 

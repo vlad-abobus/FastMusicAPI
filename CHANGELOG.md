@@ -11,8 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- English is now the default language for both the README and the documentation
-  site; the Russian versions remain available.
+- English is now the default README language; the Russian version follows below.
 
 ## [0.1.0] - 2026-12-03
 
