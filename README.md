@@ -8,7 +8,7 @@
 [![Typed](https://img.shields.io/badge/typing-py.typed-blue.svg)](src/fastmusic/py.typed)
 [![GitHub](https://img.shields.io/badge/GitHub-FastMusicAPI-181717?logo=github)](https://github.com/vlad-abobus/FastMusicAPI)
 
-**Документация:** [Русский](#russian) · [English](#english) · [HTML-версия](https://vlad-abobus.github.io/FastMusicAPI/)
+**Документация:** [Русский](#russian) - [English](#english) 
 
 ---
 
