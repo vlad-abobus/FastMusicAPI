@@ -63,7 +63,7 @@ pip install fastmusic
 
 ```bash
 git clone https://github.com/vlad-abobus/FastMusicAPI.git
-cd fastmusic
+cd FastMusicAPI
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 # source .venv/bin/activate   # Linux / macOS
