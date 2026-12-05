@@ -97,3 +97,6 @@ print(full_result.tagged, full_result.cover_embedded)
 `./downloads/previews`. Имя полного трека формируется как
 `Исполнитель - Название.mp3`, имя превью — `Исполнитель - Название (preview).mp3`.
 
+## Полная документация 
+
+Полную документацию вы можете найти на удобном сайте https://vlad-abobus.github.io/FastMusicAPI/
