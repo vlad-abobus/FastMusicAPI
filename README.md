@@ -378,6 +378,7 @@ This library is a tool. Previews are provided by Deezer; full tracks are
 downloaded from YouTube. Use it only for content you have the right to download,
 and comply with the Deezer and YouTube terms of service and the laws of your
 country. The authors are not responsible for misuse.
+- Of course! How else?
 
 <a id="en-license"></a>
 
@@ -755,6 +756,7 @@ HTML-документация находится в [`docs/index.html`](docs/ind
 скачивать, и соблюдайте условия использования Deezer, YouTube и
 законодательство вашей страны. Авторы не несут ответственности за
 неправомерное использование.
+- Ну естественно! А как иначе?
 
 <a id="ru-license"></a>
 
