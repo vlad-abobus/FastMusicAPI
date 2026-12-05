@@ -7,18 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-05
-
-Maintenance release; no changes to the public API or library behavior.
-
-### Fixed
-
-- Release workflow now sets `GH_REPO`, so built distributions are attached to
-  GitHub Releases.
+## [0.1.2] - 2026-12-05
 
 ### Changed
 
-- Updated GitHub Actions used by the CI and release workflows.
+- English is now the default language for both the README and the documentation
+  site; the Russian versions remain available.
 
 ## [0.1.0] - 2026-12-03
 
@@ -39,6 +33,6 @@ Maintenance release; no changes to the public API or library behavior.
 - Offline test suite, ruff, mypy and build configuration.
 - Bilingual Russian/English README and `docs/index.html` site.
 
-[Unreleased]: https://github.com/vlad-abobus/FastMusicAPI/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/vlad-abobus/FastMusicAPI/releases/tag/v0.1.1
+[Unreleased]: https://github.com/vlad-abobus/FastMusicAPI/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/vlad-abobus/FastMusicAPI/releases/tag/v0.1.2
 [0.1.0]: https://github.com/vlad-abobus/FastMusicAPI/releases/tag/v0.1.0

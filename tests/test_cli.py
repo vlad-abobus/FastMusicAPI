@@ -101,7 +101,7 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as info:
         main(["--version"])
     assert info.value.code == 0
-    assert "fastmusic 0.1.1" in capsys.readouterr().out
+    assert "fastmusic 0.1.2" in capsys.readouterr().out
 
 
 def test_search_human_output(fake_client: FakeClient, capsys: pytest.CaptureFixture[str]) -> None:
