@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fastmusic"
-version = "0.1.0"
+version = "0.1.1"
 description = "Search Deezer and download previews or full MP3 tracks from YouTube with clean ID3 tags."
 readme = "README.md"
 license = "MIT"
